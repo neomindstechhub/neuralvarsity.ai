@@ -1,0 +1,8 @@
+# NeuralVarsity - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://neuralvarsity.ai/sitemap.xml
+
+# Crawl-delay: 1 (only if needed for very high traffic - most bots ignore this)

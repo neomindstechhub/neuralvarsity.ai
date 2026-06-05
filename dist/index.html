@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/images/NV LOGO UPDATED.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="NeuralVarsity – Data Science, Data Analytics & AI courses. Cohort-based training with 500+ students, 85% placement. Learn Python, SQL, ML, GenAI. Hyderabad & online." />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="NeuralVarsity" />
+    <title>NeuralVarsity – Data Science & AI Training | Hyderabad & Online</title>
+    <link rel="apple-touch-icon" href="/images/NV LOGO UPDATED.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://api.groq.com" />
+    <link rel="preconnect" href="https://api.groq.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="module" crossorigin src="/assets/index-30HgwUV4.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BqOFu-Cx.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  <body class="min-h-screen bg-nv-bg antialiased">
+    <div id="root"></div>
+
+    <!-- START NEURALVARSITY BROCHURE MODAL -->
+    <style id="nv-brochure-modal-styles">
+      .brochure-modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(3, 7, 18, 0.45);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s;
+        padding: 16px;
+      }
+      .brochure-modal-overlay.is-active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .brochure-modal-card {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 41, 59, 0.85) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 60px rgba(99, 102, 241, 0.12);
+        padding: 32px;
+        transform: scale(0.94);
+        opacity: 0;
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+        box-sizing: border-box;
+      }
+      .brochure-modal-overlay.is-active .brochure-modal-card {
+        transform: scale(1);
+        opacity: 1;
+      }
+      .brochure-close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #94a3b8;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .brochure-close-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        transform: rotate(90deg);
+      }
+      .modal-title {
+        font-family: 'Fira Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 8px 0;
+        letter-spacing: -0.5px;
+      }
+      .modal-subtitle {
+        font-size: 14px;
+        color: #94a3b8;
+        margin: 0 0 24px 0;
+        line-height: 1.5;
+      }
+      .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #cbd5e1;
+        margin-bottom: 8px;
+      }
+      .brochure-input {
+        width: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 14px;
+        color: #f8fafc;
+        box-sizing: border-box;
+        transition: all 0.3s ease;
+      }
+      .brochure-input:focus {
+        border-color: rgba(99, 102, 241, 0.6);
+        box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
+        outline: none;
+        background: rgba(15, 23, 42, 0.85);
+      }
+      select.brochure-input {
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 16px;
+        padding-right: 40px;
+        cursor: pointer;
+      }
+      select.brochure-input option {
+        background: #0f172a;
+        color: #f8fafc;
+      }
+      .form-checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 24px;
+        text-align: left;
+      }
+      .brochure-checkbox {
+        width: 18px;
+        height: 18px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(15, 23, 42, 0.6);
+        cursor: pointer;
+        accent-color: #4f46e5;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+      .checkbox-label {
+        font-size: 13px;
+        color: #94a3b8;
+        line-height: 1.5;
+        cursor: pointer;
+        user-select: none;
+      }
+      .brochure-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 14px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .brochure-btn:hover {
+        background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        transform: translateY(-1px);
+      }
+      .brochure-btn:active {
+        transform: translateY(0);
+      }
+      .btn-spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #ffffff;
+        border-radius: 50%;
+        animation: brochure-spin 0.8s linear infinite;
+      }
+      @keyframes brochure-spin {
+        to { transform: rotate(360deg); }
+      }
+      .brochure-error {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        color: #f87171;
+        font-size: 13px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        text-align: left;
+        line-height: 1.4;
+      }
+      .brochure-success-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.1);
+        border: 2px solid rgba(16, 185, 129, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px auto;
+        animation: scale-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes scale-up {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .success-title {
+        font-family: 'Fira Sans', sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+        margin: 0 0 12px 0;
+      }
+      .success-subtitle {
+        font-size: 14px;
+        color: #94a3b8;
+        line-height: 1.6;
+        margin: 0 0 20px 0;
+        max-width: 380px;
+        margin-inline: auto;
+      }
+      .brochure-download-btn {
+        width: 100%;
+        background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+        border-radius: 12px;
+        padding: 13px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        text-decoration: none;
+      }
+      .brochure-download-btn:hover {
+        background: linear-gradient(135deg, #047857 0%, #059669 100%);
+        box-shadow: 0 0 20px rgba(52, 211, 153, 0.35);
+        transform: translateY(-1px);
+      }
+      .brochure-download-btn:active {
+        transform: translateY(0);
+      }
+    </style>
+
+    <div id="nv-brochure-modal" class="brochure-modal-overlay">
+      <div class="brochure-modal-card">
+        <button type="button" class="brochure-close-btn" onclick="window.closeBrochureModal()">&times;</button>
+        
+        <!-- Form View -->
+        <div id="nv-brochure-form-container">
+          <h3 class="modal-title">Download Brochure</h3>
+          <p class="modal-subtitle">Fill in your details to receive the program brochure directly in your inbox.</p>
+          
+          <form id="nv-brochure-form" onsubmit="window.handleBrochureSubmit(event)">
+            <!-- Name Field -->
+            <div class="form-group">
+              <label class="form-label" for="brochure-name">Name</label>
+              <input type="text" id="brochure-name" class="brochure-input" placeholder="Your name" required />
+            </div>
+            
+            <!-- Email Field -->
+            <div class="form-group">
+              <label class="form-label" for="brochure-email">Email ID</label>
+              <input type="email" id="brochure-email" class="brochure-input" placeholder="Your email address" required />
+            </div>
+            
+            <!-- Mobile Number Field -->
+            <div class="form-group">
+              <label class="form-label" for="brochure-phone">Mobile Number</label>
+              <input type="tel" id="brochure-phone" class="brochure-input" placeholder="Your mobile number" required />
+            </div>
+            
+            <!-- Program Badge (auto-set, not editable by user) -->
+            <div class="form-group">
+              <label class="form-label">Program</label>
+              <div id="brochure-program-badge" style="
+                background: rgba(99,102,241,0.12);
+                border: 1px solid rgba(99,102,241,0.3);
+                border-radius: 10px;
+                padding: 10px 16px;
+                font-size: 13px;
+                color: #a5b4fc;
+                font-weight: 500;
+                line-height: 1.4;
+              ">—</div>
+              <input type="hidden" id="brochure-program" />
+            </div>
+            
+            <!-- Consent Checkbox -->
+            <div class="form-checkbox-group">
+              <input type="checkbox" id="brochure-consent" class="brochure-checkbox" required checked />
+              <label for="brochure-consent" class="checkbox-label">
+                I would like to receive communication from <span style="font-weight: 600; color: #60a5fa;">NeuralVarsity</span> via SMS, Email, RCS, and WhatsApp for services, offers, and updates.
+              </label>
+            </div>
+            
+            <!-- Error Banner -->
+            <div id="brochure-error-msg" class="brochure-error" style="display: none;"></div>
+            
+            <!-- Submit Button -->
+            <button type="submit" id="brochure-submit-btn" class="brochure-btn">
+              <span id="brochure-btn-text">Download Brochure</span>
+              <span id="brochure-btn-spinner" class="btn-spinner" style="display: none;"></span>
+            </button>
+          </form>
+        </div>
+        
+        <!-- Success View -->
+        <div id="nv-brochure-success-container" style="display: none; text-align: center; padding: 12px 0;">
+          <div class="brochure-success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="width: 32px; height: 32px; color: #10b981;">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="success-title">You're all set!</h3>
+          <p class="success-subtitle" id="nv-success-subtitle">The brochure has been sent to your email. You can also download it instantly below.</p>
+          <div id="nv-pdf-download-wrap" style="display:none; margin-bottom: 10px;">
+            <!-- No target=_blank so programmatic .click() triggers a real download, not a blocked popup -->
+            <a id="nv-pdf-download-btn" class="brochure-download-btn" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex-shrink:0;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Brochure PDF
+            </a>
+          </div>
+          <button type="button" class="brochure-btn" style="margin-top: 4px; width: auto; display: inline-flex; padding-inline: 40px;" onclick="window.closeBrochureModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script id="nv-brochure-modal-controller">
+      console.log('[NV] Brochure modal script starting...');
+      (function() {
+        console.log('[NV] IIFE running...');
+        const modal = document.getElementById('nv-brochure-modal');
+        const formContainer = document.getElementById('nv-brochure-form-container');
+        const successContainer = document.getElementById('nv-brochure-success-container');
+        const errorMsg = document.getElementById('brochure-error-msg');
+        const submitBtn = document.getElementById('brochure-submit-btn');
+        const btnText = document.getElementById('brochure-btn-text');
+        const btnSpinner = document.getElementById('brochure-btn-spinner');
+        
+        const form = document.getElementById('nv-brochure-form');
+        const nameInput = document.getElementById('brochure-name');
+        const emailInput = document.getElementById('brochure-email');
+        const phoneInput = document.getElementById('brochure-phone');
+        const programInput = document.getElementById('brochure-program');
+        const programBadge = document.getElementById('brochure-program-badge');
+        const consentCheckbox = document.getElementById('brochure-consent');
+
+        const PROGRAM_TITLES = {
+          'data-analytics': 'Professional Program in Data Analytics with Generative AI',
+          'data-science': 'Professional Program in Data Science with Generative AI',
+          'aiml': 'Professional Program in Applied AI & Machine Learning (AIML)',
+          'business-analytics': 'Professional Program in Business Analytics & Decision Systems',
+          'mlops': 'Advanced Program in MLOps & Production AI Systems',
+          'cloud-devops': 'Advanced Program in Cloud Infrastructure & DevOps Engineering'
+        };
+
+        // Programs that have a real PDF brochure
+        const PDF_PROGRAMS = ['data-science', 'data-analytics'];
+
+        window.showBrochureModal = function(programSlug) {
+          errorMsg.style.display = 'none';
+          form.reset();
+          formContainer.style.display = 'block';
+          successContainer.style.display = 'none';
+
+          const slug = programSlug && PROGRAM_TITLES[programSlug] ? programSlug : 'data-science';
+          programInput.value = slug;
+          programBadge.textContent = PROGRAM_TITLES[slug];
+
+          // Update button label based on whether PDF exists
+          const hasPdfNow = PDF_PROGRAMS.includes(slug);
+          btnText.innerText = hasPdfNow ? 'Download Brochure' : 'Register Interest';
+
+          modal.classList.add('is-active');
+          document.body.style.overflow = 'hidden';
+          // Reset scroll so form top is always visible (matters on small screens)
+          const card = modal.querySelector('.brochure-modal-card');
+          if (card) card.scrollTop = 0;
+        };
+
+        window.closeBrochureModal = function() {
+          modal.classList.remove('is-active');
+          document.body.style.overflow = '';
+        };
+
+        // Close on overlay click
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            window.closeBrochureModal();
+          }
+        });
+
+        // Close on ESC keypress
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modal.classList.contains('is-active')) {
+            window.closeBrochureModal();
+          }
+        });
+
+        window.handleBrochureSubmit = async function(event) {
+          event.preventDefault();
+          errorMsg.style.display = 'none';
+          
+          if (!consentCheckbox.checked) {
+            errorMsg.innerText = 'Please agree to receive communication to proceed.';
+            errorMsg.style.display = 'block';
+            return;
+          }
+
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          const phone = phoneInput.value.trim();
+          const programSlug = programInput.value;
+          const programTitleText = PROGRAM_TITLES[programSlug];
+
+          console.log('[NV DEBUG] Form submit - slug:', programSlug, 'name:', name, 'email:', email, 'phone:', phone);
+
+          if (!name || !email || !phone || !programSlug) {
+            errorMsg.innerText = 'All fields are required. (debug: slug=' + programSlug + ')';
+            errorMsg.style.display = 'block';
+            return;
+          }
+
+          // Disable form inputs & show spinner
+          submitBtn.disabled = true;
+          btnText.innerText = 'Please wait...';
+          btnSpinner.style.display = 'inline-block';
+
+          try {
+            const response = await fetch('/api/send-email', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+              },
+              body: JSON.stringify({
+                name: name,
+                email: email,
+                phone: phone,
+                programInterested: programSlug,
+                programTitle: programTitleText,
+                currentQualification: 'Brochure Request',
+                message: 'Brochure requested via quick download popup.'
+              })
+            });
+
+            const data = await response.json();
+            console.log('[NV DEBUG] API response:', JSON.stringify(data));
+            
+            if (response.ok && data.success) {
+              formContainer.style.display = 'none';
+              successContainer.style.display = 'block';
+
+              if (data.hasPdf) {
+                const pdfUrl = '/api/download-brochure?program=' + encodeURIComponent(data.program);
+                const pdfBtn = document.getElementById('nv-pdf-download-btn');
+                const pdfWrap = document.getElementById('nv-pdf-download-wrap');
+                const subtitle = document.getElementById('nv-success-subtitle');
+
+                pdfBtn.href = pdfUrl;
+                pdfBtn.setAttribute('download', 'NeuralVarsity-' + data.program + '-brochure.pdf');
+                pdfWrap.style.display = 'block';
+                subtitle.textContent = 'Your brochure is ready! Click the button below to download it.';
+
+                // Trigger download via hidden anchor click (works reliably in SPAs,
+                // not blocked by popup blockers, and does not navigate away from the page).
+                var dlAnchor = document.createElement('a');
+                dlAnchor.href = pdfUrl;
+                dlAnchor.setAttribute('download', 'NeuralVarsity-' + data.program + '-brochure.pdf');
+                dlAnchor.style.display = 'none';
+                document.body.appendChild(dlAnchor);
+                dlAnchor.click();
+                setTimeout(function() { document.body.removeChild(dlAnchor); }, 1000);
+
+              } else {
+                const pdfWrap = document.getElementById('nv-pdf-download-wrap');
+                const subtitle = document.getElementById('nv-success-subtitle');
+                pdfWrap.style.display = 'none';
+                subtitle.textContent = 'Thank you! Our team will send you the program brochure and reach out to you shortly.';
+              }
+            } else {
+              throw new Error(data.error || 'Failed to submit request. Please try again.');
+            }
+          } catch (err) {
+            errorMsg.innerText = err.message || 'An error occurred. Please try again.';
+            errorMsg.style.display = 'block';
+          } finally {
+            // Restore button
+            submitBtn.disabled = false;
+            btnText.innerText = PDF_PROGRAMS.includes(programInput.value) ? 'Download Brochure' : 'Register Interest';
+            btnSpinner.style.display = 'none';
+          }
+        };
+
+        // --- GUEST CLICK INTERCEPTOR ---
+        document.addEventListener('click', function(e) {
+          let target = e.target;
+          while (target && target !== document.body) {
+            const isAnchor = target.tagName === 'A';
+            const isButton = target.tagName === 'BUTTON';
+
+            if (isAnchor || isButton) {
+              const text = (target.textContent || '').trim().toLowerCase();
+              const href = target.getAttribute('href') || '';
+
+              const isBrochureClick =
+                text.includes('download brochure') ||
+                text.includes('request brochure') ||
+                href.includes('/contact?request=brochure');
+
+              if (isBrochureClick) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                // Walk ALL ancestors looking for h3 or h2 that contains a program title
+                // Program cards use h3 for the card title
+                let programSlug = null;
+
+                // First: extract program slug directly from the URL (most reliable)
+                try {
+                  const hrefForParsing = href.startsWith('/') ? 'https://x' + href : href;
+                  const urlParams = new URL(hrefForParsing).searchParams;
+                  const programFromUrl = urlParams.get('program');
+                  if (programFromUrl && PROGRAM_TITLES[programFromUrl]) {
+                    programSlug = programFromUrl;
+                  }
+                } catch (_) {}
+
+                let el = target.parentElement;
+                while (el && el !== document.body && !programSlug) {
+                  // Check all h3 and h2 headings inside this ancestor
+                  const headings = el.querySelectorAll('h3, h2');
+                  headings.forEach(function(h) {
+                    if (programSlug) return;
+                    const t = h.textContent.toLowerCase();
+                    if (t.includes('business') && t.includes('analytics')) {
+                      programSlug = 'business-analytics';
+                    } else if (t.includes('analytics') && t.includes('data')) {
+                      programSlug = 'data-analytics';
+                    } else if (t.includes('science') && t.includes('data')) {
+                      programSlug = 'data-science';
+                    } else if (t.includes('applied ai') || (t.includes('machine learning') && t.includes('ai'))) {
+                      programSlug = 'aiml';
+                    } else if (t.includes('mlops') || t.includes('production ai')) {
+                      programSlug = 'mlops';
+                    } else if (t.includes('cloud') && t.includes('devops')) {
+                      programSlug = 'cloud-devops';
+                    }
+                  });
+                  el = el.parentElement;
+                }
+
+                // Fallback: check page h1 (for program detail pages)
+                if (!programSlug) {
+                  const h1 = document.querySelector('h1');
+                  if (h1) {
+                    const t = h1.textContent.toLowerCase();
+                    if (t.includes('business') && t.includes('analytics')) {
+                      programSlug = 'business-analytics';
+                    } else if (t.includes('analytics') && t.includes('data')) {
+                      programSlug = 'data-analytics';
+                    } else if (t.includes('science') && t.includes('data')) {
+                      programSlug = 'data-science';
+                    } else if (t.includes('applied ai') || t.includes('machine learning')) {
+                      programSlug = 'aiml';
+                    } else if (t.includes('mlops')) {
+                      programSlug = 'mlops';
+                    } else if (t.includes('cloud') && t.includes('devops')) {
+                      programSlug = 'cloud-devops';
+                    }
+                  }
+                }
+
+                window.showBrochureModal(programSlug || 'data-science');
+                return;
+              }
+            }
+            target = target.parentElement;
+          }
+        }, true);
+      })();
+    </script>
+    <!-- END NEURALVARSITY BROCHURE MODAL -->
+
+    <!-- START CONTACT FORM CONSENT INJECTION -->
+    <script id="nv-contact-consent-injector">
+      (function () {
+        var CONSENT_ID = 'nv-contact-consent-wrap';
+        var formListenerAdded = false;
+
+        function buildConsentEl() {
+          var wrap = document.createElement('div');
+          wrap.id = CONSENT_ID;
+          wrap.style.cssText = 'display:flex;align-items:flex-start;gap:12px;padding:0 24px 16px;';
+          wrap.innerHTML =
+            '<input type="checkbox" id="nv-contact-consent" ' +
+            'style="width:18px;height:18px;border-radius:4px;accent-color:#4f46e5;margin-top:3px;flex-shrink:0;cursor:pointer;" checked />' +
+            '<label for="nv-contact-consent" ' +
+            'style="font-size:13px;color:#94a3b8;line-height:1.5;cursor:pointer;user-select:none;">' +
+            'I would like to receive communication from ' +
+            '<span style="font-weight:600;color:#60a5fa;">NeuralVarsity</span> ' +
+            'via SMS, Email, RCS, and WhatsApp for services, offers, and updates.' +
+            '</label>';
+          return wrap;
+        }
+
+        function addFormGuard(form) {
+          if (formListenerAdded) return;
+          formListenerAdded = true;
+          form.addEventListener('submit', function (e) {
+            var cb = document.getElementById('nv-contact-consent');
+            if (cb && !cb.checked) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              cb.setCustomValidity('Please agree to receive communication to proceed.');
+              cb.reportValidity();
+              return;
+            }
+            if (cb) cb.setCustomValidity('');
+          }, true);
+        }
+
+        function update() {
+          var form = document.querySelector('form[aria-label="Send a message"]');
+          if (!form) {
+            formListenerAdded = false;
+            return;
+          }
+
+          addFormGuard(form);
+
+          var submitBtn = form.querySelector('button[type="submit"]');
+          var existing = document.getElementById(CONSENT_ID);
+
+          if (submitBtn) {
+            if (!existing) {
+              var navDiv = submitBtn.parentElement;
+              if (navDiv && navDiv.parentElement) {
+                var wrap = buildConsentEl();
+                navDiv.parentElement.insertBefore(wrap, navDiv);
+              }
+            } else {
+              existing.style.display = 'flex';
+            }
+          } else if (existing) {
+            existing.style.display = 'none';
+          }
+        }
+
+        var observer = new MutationObserver(update);
+        observer.observe(document.body, { childList: true, subtree: true });
+      })();
+    </script>
+    <!-- END CONTACT FORM CONSENT INJECTION -->
+  </body>
+</html>
